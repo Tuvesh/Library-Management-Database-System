@@ -36,3 +36,31 @@ SELECT
     total_copies
 FROM books
 WHERE total_copies >= 4;
+
+-- 6. AND: both conditions must be true.
+SELECT
+    title,
+    category,
+    total_copies
+FROM books
+WHERE category = 'Programming'
+  AND total_copies >= 4;
+
+-- 7. OR: at least one condition must be true.
+SELECT
+    title,
+    category,
+    available_copies
+FROM books
+WHERE category = 'Programming'
+   OR available_copies = 3;
+
+-- 8. Practice exercise: Database category AND at least three available copies.
+-- Expected matching book in the current sample data: SQL Fundamentals.
+SELECT
+    title,
+    author,
+    available_copies
+FROM books
+WHERE category = 'Database'
+  AND available_copies >= 3;
