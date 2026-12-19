@@ -1,5 +1,5 @@
 -- Library Management Database System
--- Task 4: Retrieve, select, filter, and sort book records.
+-- Task 4: Retrieve, select, filter, sort, and limit book records.
 -- Run these queries after connecting to MySQL Workbench.
 
 USE library_management_system;
@@ -85,3 +85,21 @@ SELECT
     total_copies
 FROM books
 ORDER BY total_copies DESC;
+
+-- 12. Return the two most recently published books.
+SELECT
+    title,
+    publication_year
+FROM books
+ORDER BY publication_year DESC, book_id DESC
+LIMIT 2;
+
+-- 13. Return the two most recently added book records.
+-- created_at records when the row was inserted; book_id breaks timestamp ties.
+SELECT
+    book_id,
+    title,
+    created_at
+FROM books
+ORDER BY created_at DESC, book_id DESC
+LIMIT 2;
