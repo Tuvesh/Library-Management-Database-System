@@ -1,5 +1,5 @@
 -- Library Management Database System
--- Task 4: Retrieve, select, and filter book records.
+-- Task 4: Retrieve, select, filter, and sort book records.
 -- Run these queries after connecting to MySQL Workbench.
 
 USE library_management_system;
@@ -55,8 +55,7 @@ FROM books
 WHERE category = 'Programming'
    OR available_copies = 3;
 
--- 8. Practice exercise: Database category AND at least three available copies.
--- Expected matching book in the current sample data: SQL Fundamentals.
+-- 8. Database category AND at least three available copies.
 SELECT
     title,
     author,
@@ -64,3 +63,25 @@ SELECT
 FROM books
 WHERE category = 'Database'
   AND available_copies >= 3;
+
+-- 9. Publication year: oldest to newest.
+SELECT
+    title,
+    publication_year
+FROM books
+ORDER BY publication_year ASC;
+
+-- 10. Publication year: newest to oldest.
+SELECT
+    title,
+    publication_year
+FROM books
+ORDER BY publication_year DESC;
+
+-- 11. Sort books from the highest total copies to the lowest.
+SELECT
+    title,
+    author,
+    total_copies
+FROM books
+ORDER BY total_copies DESC;
